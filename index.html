@@ -4,6 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hexcode Protocol — Official Series Site | Denny Coleman</title>
+  <meta name="description" content="Reality wasn't broken. Someone forgot to secure the compiler. Explore Hexcode Protocol, the grounded first-contact science-fantasy thriller series by Denny Coleman." />
+  <link rel="canonical" href="https://hexcodeprotocol.com/" />
+  <meta name="theme-color" content="#060a0d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a0d'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='40' fill='%234ade80'%3E%E2%9F%81%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph (Facebook, Reddit, Discord, iMessage, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hexcode Protocol" />
+  <meta property="og:title" content="Hexcode Protocol — Official Series Site | Denny Coleman" />
+  <meta property="og:description" content="Reality wasn't broken. Someone forgot to secure the compiler. A grounded first-contact science-fantasy thriller series by Denny Coleman." />
+  <meta property="og:url" content="https://hexcodeprotocol.com/" />
+  <meta property="og:image" content="https://hexcodeprotocol.com/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hexcode Protocol — three dark bronze orbital spires rising above a winter city skyline" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hexcode Protocol — Official Series Site | Denny Coleman" />
+  <meta name="twitter:description" content="Reality wasn't broken. Someone forgot to secure the compiler. Explore the books, world, and upcoming releases." />
+  <meta name="twitter:image" content="https://hexcodeprotocol.com/og-preview.jpg" />
+  <meta name="twitter:image:alt" content="Hexcode Protocol — three dark bronze orbital spires rising above a winter city skyline" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookSeries",
+    "name": "Hexcode Protocol",
+    "url": "https://hexcodeprotocol.com/",
+    "author": {
+      "@type": "Person",
+      "name": "Denny Coleman"
+    },
+    "genre": ["Science Fiction", "First Contact", "Science Fantasy", "Thriller"],
+    "description": "Grounded first-contact science-fantasy thriller series following Elena Vance, Marcus 'Mox' Reyes, and Kenji Takahashi across a world rewritten by recursive Hexcode."
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -817,11 +855,13 @@
       const visible = books.filter(b => b.visibleOnSite);
       grid.innerHTML = visible.map(b => `
         <article class="group flex flex-col cursor-pointer" data-open-book="${b.id}">
-          <div class="mb-4 relative">
+          <div class="mb-4">
             ${renderCoverHTML(b, "group-hover:-translate-y-1")}
-            <div class="absolute top-2.5 left-2.5">${statusBadgeHTML(b.status)}</div>
           </div>
-          <div class="text-[11px] font-mono-hex text-emerald-400 tracking-wider uppercase">Book ${b.number}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <div class="text-[11px] font-mono-hex text-emerald-400 tracking-wider uppercase">Book ${b.number}</div>
+            ${statusBadgeHTML(b.status)}
+          </div>
           <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition">${b.title}</h3>
           <p class="mt-1 text-xs text-gray-400 line-clamp-2 leading-relaxed flex-1">${b.tagline}</p>
           <div class="mt-3 pt-3 border-t border-white/10 text-xs font-medium text-emerald-300 flex items-center justify-between">
