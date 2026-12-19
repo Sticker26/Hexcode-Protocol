@@ -1581,17 +1581,47 @@
         status.classList.remove("hidden");
         try {
           if (LAUNCH_ALERT_ENDPOINT) {
-            const fd = new FormData();
-            fd.append("fields[email]", email);
-            fd.append("ml-submit", "1");
-            fd.append("anticsrf", "true");
-            const res = await fetch(LAUNCH_ALERT_ENDPOINT, { method: "POST", body: fd });
-            let ok = res.ok;
-            try {
-              const data = await res.json();
-              if (typeof data.success === "boolean") ok = data.success;
-            } catch (_) {}
-            if (!ok) throw new Error("Subscription rejected");
+            await new Promise((resolve, reject) => {
+              const cbName = "mlCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+              const script = document.createElement("script");
+              const timer = setTimeout(() => {
+                cleanup();
+                reject(new Error("Request timed out"));
+              }, 10000);
+              function cleanup() {
+                clearTimeout(timer);
+                delete window[cbName];
+                if (script.parentNode) script.parentNode.removeChild(script);
+              }
+              window[cbName] = (data) => {
+                cleanup();
+                if (data && data.success === false) {
+                  const errMsg = (data.errors && data.errors.fields && data.errors.fields.email && data.errors.fields.email[0]) || "Subscription rejected";
+                  reject(new Error(errMsg));
+                } else {
+                  resolve(data);
+                }
+              };
+              const params = new URLSearchParams({
+                "fields[email]": email,
+                "ml-submit": "1",
+                "anticsrf": "true",
+                "callback": cbName
+              });
+              script.src = `${LAUNCH_ALERT_ENDPOINT}?${params.toString()}`;
+              script.onerror = () => {
+                cleanup();
+                // Fallback: fire-and-forget no-cors POST
+                const fd = new FormData();
+                fd.append("fields[email]", email);
+                fd.append("ml-submit", "1");
+                fd.append("anticsrf", "true");
+                fetch(LAUNCH_ALERT_ENDPOINT, { method: "POST", mode: "no-cors", body: fd })
+                  .then(() => resolve({ success: true }))
+                  .catch(reject);
+              };
+              document.body.appendChild(script);
+            });
             localStorage.setItem("hexcode_alert_email", email);
             status.textContent = `Signal locked — you're on the Book 2 launch alert list (${email}).`;
           } else {
