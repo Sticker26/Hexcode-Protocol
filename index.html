@@ -352,7 +352,7 @@
           <!-- Book 2 Launch Alert Signup -->
           <div class="mt-8 pt-6 border-t border-white/10 max-w-md mx-auto">
             <div class="text-[11px] font-mono-hex text-emerald-400/90 uppercase tracking-widest mb-2">Get Notified When Book 2 Drops</div>
-            <form id="homeAlertForm" action="https://assets.mailerlite.com/jsonp/2878389/forms/207325712943678998/subscribe" method="post" class="flex flex-col sm:flex-row gap-2">
+            <form id="homeAlertForm" action="https://hexcode-subscribe.dcoleman3716.workers.dev" method="post" class="flex flex-col sm:flex-row gap-2">
               <input type="hidden" name="ml-submit" value="1" />
               <input type="hidden" name="anticsrf" value="true" />
               <input id="homeAlertEmail" name="fields[email]" type="email" autocomplete="email" required placeholder="you@domain.com" aria-label="Email address for Book 2 launch alert" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#060a0d] border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-gray-500 font-mono-hex" />
@@ -486,7 +486,7 @@
                 <div class="text-xs font-mono-hex text-emerald-400 uppercase tracking-widest">Launch Alert List</div>
                 <p class="text-xs text-gray-400 mt-1">Be the first pinged when <em>The Quiet War</em> goes live on Kindle &amp; Paperback.</p>
               </div>
-              <form id="teaserAlertForm" action="https://assets.mailerlite.com/jsonp/2878389/forms/207325712943678998/subscribe" method="post" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto md:min-w-[340px]">
+              <form id="teaserAlertForm" action="https://hexcode-subscribe.dcoleman3716.workers.dev" method="post" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto md:min-w-[340px]">
                 <input type="hidden" name="ml-submit" value="1" />
                 <input type="hidden" name="anticsrf" value="true" />
                 <input id="teaserAlertEmail" name="fields[email]" type="email" autocomplete="email" required placeholder="you@domain.com" aria-label="Email address for Book 2 launch alert" class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#040708] border border-emerald-500/30 focus:border-emerald-400 focus:outline-none text-xs text-white placeholder-gray-500 font-mono-hex" />
@@ -1472,7 +1472,7 @@
     // CONFIG: Plug in live email-form endpoint & author links here
     // (MailerLite / Buttondown / Substack / Formspree POST endpoint)
     // ================================================================
-    const LAUNCH_ALERT_ENDPOINT = "https://assets.mailerlite.com/jsonp/2878389/forms/207325712943678998/subscribe";
+    const LAUNCH_ALERT_ENDPOINT = "https://hexcode-subscribe.dcoleman3716.workers.dev";
     const AUTHOR_CONFIG = {
       email: "hello@hexcodeprotocol.com", // Replace with your public author/press email
       amazonAuthorUrl: "https://www.amazon.com/s?k=Denny+Coleman+Hexcode+Protocol",
