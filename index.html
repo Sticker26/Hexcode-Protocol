@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -263,10 +263,10 @@
               </button>
             </div>
             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono-hex text-gray-400">
-              <span>// <span id="heroLiveStat">2</span> BOOKS AVAILABLE</span>
+              <span>// <span id="heroLiveStat">1</span> <span id="heroLiveLabel">BOOK</span> AVAILABLE</span>
               <span>// KINDLE &amp; PAPERBACK</span>
               <span>// HEXCODEPROTOCOL.COM</span>
-              <span class="text-emerald-400/70">// EXTERNAL CHANNELS: UNVERIFIED</span>
+              <span class="text-emerald-400/70">// AMAZON LIVE</span>
             </div>
           </div>
         </div>
@@ -347,7 +347,7 @@
           <p class="mt-6 text-sm text-gray-300 max-w-lg mx-auto">Haven't started yet? Grab <strong>Book 1: <em>The Second Compile</em></strong> on Amazon now and be ready when the blackout hits.</p>
           <div class="mt-5 flex flex-wrap justify-center gap-3">
             <a id="homeBook1KindleLink" href="https://www.amazon.com/dp/B0HX225XS2" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05100a] font-semibold text-sm transition">Buy Book 1 on Kindle ↗</a>
-            <a id="homeBook1PrintLink" href="https://www.amazon.com/s?k=9798983422018" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-emerald-400/45 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-semibold text-sm transition">Buy Book 1 Paperback ↗</a>
+            <a id="homeBook1PrintLink" href="https://www.amazon.com/dp/B0HX312H4R" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-emerald-400/45 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-semibold text-sm transition">Buy Book 1 Paperback ↗</a>
           </div>
           <!-- Book 2 Launch Alert Signup -->
           <div class="mt-8 pt-6 border-t border-white/10 max-w-md mx-auto">
@@ -476,7 +476,7 @@
               </div>
               <div class="flex flex-wrap gap-2.5">
                 <a href="https://www.amazon.com/dp/B0HX225XS2" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05100a] font-semibold text-sm transition whitespace-nowrap">Read Book 1 on Amazon ↗</a>
-                <a href="https://www.amazon.com/s?k=9798983422018" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-semibold text-sm transition whitespace-nowrap">Book 1 Paperback ↗</a>
+                <a href="https://www.amazon.com/dp/B0HX312H4R" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-semibold text-sm transition whitespace-nowrap">Book 1 Paperback ↗</a>
               </div>
             </div>
 
@@ -824,7 +824,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "hexcode_protocol_site_state_v3";
+    const STORAGE_KEY = "hexcode_protocol_site_state_v4";
 
     const DEFAULT_BOOKS = [
       {
@@ -850,7 +850,7 @@
           format: "Kindle eBook & Paperback"
         },
         kindleUrl: "https://www.amazon.com/dp/B0HX225XS2",
-        paperbackUrl: "https://www.amazon.com/s?k=9798983422018",
+        paperbackUrl: "https://www.amazon.com/dp/B0HX312H4R",
         excerpt: [
           { type: "hex", text: "CHAPTER 1 // DEAD COPPER — MARCUS \"MOX\" REYES" },
           { type: "prose", text: "The third time the streetlight outside Mox’s basement window blinked out, he knew the substation on Fourth wasn’t going to make it to sunrise." },
@@ -1024,6 +1024,8 @@
       const liveCount = books.filter(b => b.visibleOnSite && b.status === "live").length;
       document.getElementById("liveCountBadge").textContent = String(liveCount);
       document.getElementById("heroLiveStat").textContent = String(liveCount);
+  const labelEl = document.getElementById("heroLiveLabel");
+  if (labelEl) labelEl.textContent = liveCount === 1 ? "BOOK" : "BOOKS";
 
       const b2 = books.find(b => b.id === "book-2");
       if (b2) {
